@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paham — Dari salah paham, jadi paham</title>
+<meta name="description" content="Tes diagnostik miskonsepsi bilangan desimal untuk kelas 5 SD–8 SMP. Jawaban + alasan + keyakinan, 100% offline.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<noscript><main class="container"><h1>Paham</h1><p>Aktifkan JavaScript untuk menggunakan Paham.</p></main></noscript>
+<main class="container">
+
+  <section id="screen-home" class="screen active">
+    <h1>Paham</h1>
+    <p class="tagline">Dari salah paham, jadi paham.</p>
+    <p><strong>Mana yang lebih besar: 0,4 atau 0,35?</strong></p>
+    <p>Banyak siswa menjawab 0,35 — karena 35 lebih besar dari 4. Itu bukan soal hitungan, tapi soal cara berpikir tentang nilai tempat. Paham mendiagnosis <em>kenapa</em> jawabanmu salah, bukan cuma benar atau salah.</p>
+    <p class="muted" id="offline-badge">Mode offline — semua fitur jalan tanpa internet</p>
+    <div class="btn-col">
+      <button id="btn-start" class="btn primary">Mulai Tes (6 soal, ±15 menit)</button>
+      <button id="btn-demo" class="btn">Coba Demo (juri, 1 klik)</button>
+      <button id="btn-teacher" class="btn">Tab Guru</button>
+      <button id="btn-how" class="btn">Cara Kerja</button>
+      <button id="btn-settings" class="btn">Pengaturan AI (opsional)</button>
+    </div>
+    <p class="muted small">Tes diagnostik miskonsepsi bilangan desimal — kelas 5 SD sampai 8 SMP. Tanpa akun, tanpa server, data tersimpan di perangkatmu.</p>
+  </section>
+
+  <section id="screen-identity" class="screen">
+    <h2>Siapa yang mengerjakan?</h2>
+    <label>Nama (opsional)<input id="input-name" type="text" placeholder="mis. Budi" autocomplete="off"></label>
+    <label>Kelas<input id="input-class" type="text" placeholder="mis. 5A" autocomplete="off"></label>
+    <div class="btn-row">
+      <button id="btn-begin-test" class="btn primary">Mulai</button>
+      <button class="btn" data-home>Kembali</button>
+    </div>
+  </section>
+
+  <section id="screen-test" class="screen">
+    <p id="test-progress" class="muted">Soal 1 dari 6</p>
+    <h2 id="test-stem"></h2>
+    <h3>1. Jawabanmu</h3>
+    <div id="test-options"></div>
+    <h3>2. Alasanmu</h3>
+    <div id="test-reasons"></div>
+    <h3>3. Seberapa yakin kamu?</h3>
+    <div id="test-confidence"></div>
+    <p id="test-error" class="error"></p>
+    <div class="btn-row">
+      <button id="test-next" class="btn primary">Soal Berikutnya</button>
+      <button id="btn-ai-simplify" class="btn">Sederhanakan soal (AI)</button>
+    </div>
+    <div id="ai-simplify-box"></div>
+  </section>
+
+  <section id="screen-result" class="screen">
+    <p id="result-student" class="muted"></p>
+    <div id="result-box"></div>
+    <div class="btn-row">
+      <button id="btn-to-remediation" class="btn primary">Lanjut ke Perbaikan</button>
+      <button id="btn-result-home" class="btn">Beranda</button>
+    </div>
+  </section>
+
+  <section id="screen-remediation" class="screen">
+    <h2 id="rem-title"></h2>
+    <h3>Langkah 1 — Konflik</h3>
+    <p id="rem-step1"></p>
+    <h3>Langkah 2 — Perbaikan</h3>
+    <p id="rem-step2"></p>
+    <button id="rem-ai-btn" class="btn" style="display:none">Tulis ulang dengan AI</button>
+    <div id="rem-ai-box"></div>
+    <h3>Soal Perbaikan</h3>
+    <div id="rem-check"></div>
+    <div class="btn-row">
+      <button id="btn-check-next" class="btn primary">Periksa Jawaban</button>
+      <button id="btn-rem-done" class="btn primary" style="display:none">Selesai — Lihat Ringkasan</button>
+    </div>
+  </section>
+
+  <section id="screen-summary" class="screen">
+    <div id="summary-box"></div>
+    <div class="btn-row">
+      <button id="btn-summary-home" class="btn primary">Beranda</button>
+    </div>
+  </section>
+
+  <section id="screen-teacher" class="screen">
+    <h2>Tab Guru — Ringkasan Kelas</h2>
+    <p class="muted">Ringkasan dari semua sesi yang tersimpan di perangkat ini.</p>
+    <div id="teacher-box"></div>
+    <div class="btn-row no-print">
+      <button id="btn-print" class="btn primary">Unduh / Cetak Laporan (PDF)</button>
+      <button id="btn-clear-sessions" class="btn">Hapus Semua Sesi</button>
+      <button class="btn" data-home>Beranda</button>
+    </div>
+  </section>
+
+  <section id="screen-how" class="screen">
+    <h2>Cara Kerja</h2>
+    <div id="how-box"></div>
+    <div class="btn-row">
+      <button class="btn primary" data-home>Beranda</button>
+    </div>
+  </section>
+
+  <section id="screen-settings" class="screen">
+    <h2>Pengaturan AI (opsional)</h2>
+    <p>AI (Google Gemini 2.5 Flash) hanya dipakai untuk menyederhanakan soal dan menulis ulang penjelasan. Semua fitur inti jalan penuh tanpa AI.</p>
+    <label>Gemini API key<input id="input-gemini-key" type="password" placeholder="Masukkan API key (opsional)" autocomplete="off"></label>
+    <p class="muted small">Key hanya tersimpan di perangkat ini (localStorage). Jangan gunakan key produksi. Key tidak pernah dikirim ke server lain dan tidak pernah masuk ke repo.</p>
+    <p id="settings-note" class="muted"></p>
+    <div class="btn-row">
+      <button id="btn-save-key" class="btn primary">Simpan</button>
+      <button class="btn" data-home>Beranda</button>
+    </div>
+  </section>
+
+</main>
+<script src="js/engine.js"></script>
+<script src="js/remediation.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/teacher.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
